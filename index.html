@@ -3,10 +3,142 @@
 <head>
 <meta charset="utf-8">
 <title>HFL-RC</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f5f5f7;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 600px;
+    margin: 80px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  h1 {
+    font-size: 28px;
+    color: #c62828;
+    margin-bottom: 16px;
+  }
+  p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+  }
+  a {
+    color: #0070f3;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .accent {
+    height: 6px;
+    background: linear-gradient(90deg, #ff8a80, #ff5252, #c62828);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+  }
+  .icon {
+    width: 56px;
+    height: 56px;
+    margin: 8px auto 12px;
+    display: block;
+  }
+  .subtle {
+    color: #666;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    background: #fafafa;
+    text-decoration: none;
+    margin-top: 8px;
+  }
+  .btn:hover { background: #f0f0f0; }
+  .progress-wrap {
+    height: 8px;
+    background: #eee;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .progress {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #66bb6a, #43a047);
+    transition: width 0.25s linear;
+  }
+  .stamp {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px dashed #c62828;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #c62828;
+    margin-bottom: 8px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress { transition: none; }
+  }
+</style>
+<meta http-equiv="refresh" content="10;url=https://github.com/ymcui">
+
 </head>
 <body>
-	<h1>⚠️ hfl-rc.com is no longer used.</h1>
-	<p><b>hfl-rc.com will expire on 2025/12/08.</b></p>
- 	<p>For resources, please visit <a href="https://github.com/ymcui">https://github.com/ymcui</a> instead.</p>
+  <div class="container">
+    <div class="accent" aria-hidden="true"></div>
+    <svg class="icon" viewBox="0 0 24 24" role="img" aria-label="Notice">
+      <path fill="#c62828" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+    </svg>
+    <div class="stamp">Domain Notice</div>
+    <h1>hfl-rc.com is no longer used</h1>
+    <p><b>Expiration date: 2025/12/08</b></p>
+    <p>For all resources, please visit <a href="https://github.com/ymcui" target="_blank">https://github.com/ymcui</a> instead.</p>
+    <div class="progress-wrap" aria-hidden="true"><div id="progress" class="progress"></div></div>
+    <!--<p class="subtle">We’ll automatically redirect you shortly.</p>-->
+    <!--<p><a href="https://github.com/ymcui" id="go-now" class="btn">Go now</a></p>-->
+    <p role="timer" aria-live="polite">Redirecting in <span id="countdown">10</span> seconds…</p>
+  </div>
+
+  <script>
+    (function () {
+      var total = 10; // seconds
+      var remaining = total;
+      var target = "https://github.com/ymcui";
+      var el = document.getElementById("countdown");
+      var bar = document.getElementById("progress");
+      function render() {
+        if (el) el.textContent = String(remaining);
+        if (bar) {
+          var pct = Math.max(0, Math.min(1, remaining / total));
+          bar.style.width = (pct * 100) + "%";
+        }
+      }
+      render();
+      var timer = setInterval(function () {
+        remaining -= 1;
+        render();
+        if (remaining <= 0) {
+          clearInterval(timer);
+          window.location.href = target;
+        }
+      }, 1000);
+      var go = document.getElementById("go-now");
+      if (go) {
+        go.addEventListener("click", function () {
+          clearInterval(timer);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
